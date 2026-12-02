@@ -54,6 +54,7 @@
         flake = ./modules/flake.nix;
         formatter = ./modules/formatter.nix;
         legacyPackages = ./modules/legacyPackages.nix;
+        meta = ./modules/meta.nix;
         moduleWithSystem = ./modules/moduleWithSystem.nix;
         nixosConfigurations = ./modules/nixosConfigurations.nix;
         nixosModules = ./modules/nixosModules.nix;

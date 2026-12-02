@@ -667,6 +667,19 @@ in
       };
   };
 
+  meta =
+    let
+      metaDeclarations = module:
+        map (d: lib.removePrefix (toString flake-parts) (toString d))
+          (f-p-lib.evalFlakeModule { inputs.self = { }; } module).options.meta.maintainers.declarations;
+    in
+    {
+      "test: the vendored module is used when lib.genericModules.meta-maintainers is imported" = {
+        expr = metaDeclarations { imports = [ lib.genericModules.meta-maintainers ]; };
+        expected = [ "/vendor/nixpkgs/lib/modules/generic/meta-maintainers.nix" ];
+      };
+    };
+
   formatter = {
     "test: conditional null throws helpful error" = {
       expr =

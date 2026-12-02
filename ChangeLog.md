@@ -1,3 +1,8 @@
+# 2026-11-28
+
+ - Add the [`meta.maintainers`] and [`meta.teams`] options from Nixpkgs.
+   Reading `meta.maintainers`, or `meta.teams` once a module defines it, requires a full Nixpkgs lib.
+
 # 2026-08-24
 
  - For those who **publish** modules using the [`flakeModules` module]:
@@ -136,3 +141,5 @@
 [`touchup`]: https://flake.parts/options/flake-parts-touchup.html
 [`flakeModules` module]: https://flake.parts/options/flake-parts-flakemodules
 [`modules` module]: https://flake.parts/options/flake-parts-modules.html
+[`meta.maintainers`]: https://flake.parts/options/flake-parts.html#opt-meta.maintainers
+[`meta.teams`]: https://flake.parts/options/flake-parts.html#opt-meta.teams
