@@ -10,7 +10,7 @@ let
 in
 {
   options = {
-    perSystem = mkPerSystemOption ({ config, options, specialArgs, ... }: {
+    perSystem = mkPerSystemOption ({ config, lib, options, specialArgs, ... }: {
       _file = ./withSystem.nix;
       options = {
         allModuleArgs = mkOption {
@@ -21,7 +21,7 @@ in
         };
       };
       config = {
-        allModuleArgs = config._module.args // specialArgs // { inherit config options; };
+        allModuleArgs = config._module.args // specialArgs // { inherit config lib options; };
       };
     });
   };
