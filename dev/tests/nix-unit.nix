@@ -318,6 +318,10 @@ in
       expr = withSystemFlake.withSystem "a" ({ config, ... }: config.packages.hello);
       expected = pkg "a" "hello";
     };
+    "test: withSystem provides lib" = {
+      expr = withSystemFlake.withSystem "a" ({ lib, ... }: lib.id "ok");
+      expected = "ok";
+    };
   };
   empty = {
     "test: empty flake outputs" = {
